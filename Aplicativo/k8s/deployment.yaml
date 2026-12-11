@@ -1,0 +1,48 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sistema-citas
+  namespace: citas-medicas
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: sistema-citas
+  template:
+    metadata:
+      labels:
+        app: sistema-citas
+    spec:
+      containers:
+        - name: springboot
+          image: sistema_citas_medicas-app:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:mysql://mysql:3306/citas_medicas
+
+            - name: SPRING_DATASOURCE_USERNAME
+              value: citas_app
+
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-credentials
+                  key: MYSQL_PASSWORD
+
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 5
+
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+            limits:
+              memory: "768Mi"
+              cpu: "500m"

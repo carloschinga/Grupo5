@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Citas | Makanitos
+    </title>
+
+    <link
+            rel="stylesheet"
+            href="css/estilos.css">
+
+</head>
+
+<body>
+
+
+<!-- ==========================================
+     NAVBAR GLOBAL MAKANITOS
+     ========================================== -->
+
+<div id="appNavbar">
+</div>
+
+
+<!-- ==========================================
+     CONTENIDO PRINCIPAL
+     ========================================== -->
+
+<main class="contenido">
+
+
+    <!-- ======================================
+         ENCABEZADO
+         ====================================== -->
+
+    <div class="pagina-encabezado">
+
+        <div>
+
+            <h2>
+                Citas
+            </h2>
+
+            <p>
+                Registra y consulta las citas médicas
+                gestionadas en Makanitos.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================
+         FORMULARIO DE RESERVA
+         ====================================== -->
+
+    <section class="formulario-seccion">
+
+        <h3>
+            Nueva cita
+        </h3>
+
+
+        <div class="form-grid">
+
+
+            <!-- ==================================
+                 PACIENTE
+                 ================================== -->
+
+            <div class="form-grupo">
+
+                <label for="paciente">
+                    Paciente
+                </label>
+
+                <select id="paciente">
+
+                    <option value="">
+                        Seleccione un paciente
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- ==================================
+                 ESPECIALIDAD
+                 ================================== -->
+
+            <div class="form-grupo">
+
+                <label for="especialidad">
+                    Especialidad
+                </label>
+
+                <select id="especialidad">
+
+                    <option value="">
+                        Seleccione una especialidad
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- ==================================
+                 HORARIO
+                 ================================== -->
+
+            <div class="form-grupo">
+
+                <label for="horario">
+                    Horario disponible
+                </label>
+
+                <select
+                        id="horario"
+                        disabled>
+
+                    <option value="">
+                        Seleccione una especialidad primero
+                    </option>
+
+                </select>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- ==================================
+             DETALLE DE LA CITA
+             ================================== -->
+
+        <div
+                id="detalleReserva"
+                class="info-horario"
+                style="display: none;">
+
+            <div class="info-horario-icono">
+                📋
+            </div>
+
+            <div>
+
+                <strong>
+                    Detalle de la reserva
+                </strong>
+
+                <p>
+                    Costo de la consulta:
+                    <strong>
+                        S/ <span id="detalleCosto">0.00</span>
+                    </strong>
+                </p>
+
+                <p>
+                    Pago mínimo:
+                    <strong>
+                        S/ <span id="detallePagoMinimo">0.00</span>
+                    </strong>
+                </p>
+
+                <p>
+                    Porcentaje mínimo:
+                    <strong>
+                        <span id="detallePorcentajePago">0</span>%
+                    </strong>
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================
+             DATOS DEL PAGO
+             ================================== -->
+
+        <div
+                id="seccionPagoReserva"
+                style="display: none;">
+
+            <h3>
+                Pago inicial
+            </h3>
+
+
+            <div class="form-grid">
+
+
+                <!-- ==============================
+                     MONTO
+                     ============================== -->
+
+                <div class="form-grupo">
+
+                    <label for="montoPago">
+                        Monto a pagar
+                    </label>
+
+                    <input
+                            type="number"
+                            id="montoPago"
+                            min="0.01"
+                            max="999999.99"
+                            step="0.01"
+                            inputmode="decimal"
+                            placeholder="0.00">
+
+                    <small>
+                        Pago mínimo requerido:
+                        S/ <span id="textoPagoMinimo">0.00</span>
+                    </small>
+
+                </div>
+
+
+                <!-- ==============================
+                     MÉTODO DE PAGO
+                     ============================== -->
+
+                <div class="form-grupo">
+
+                    <label for="metodoPago">
+                        Método de pago
+                    </label>
+
+                    <select id="metodoPago">
+
+                        <option value="">
+                            Seleccione un método
+                        </option>
+
+                        <option value="EFECTIVO">
+                            Efectivo
+                        </option>
+
+                        <option value="YAPE">
+                            Yape
+                        </option>
+
+                        <option value="PLIN">
+                            Plin
+                        </option>
+
+                        <option value="TRANSFERENCIA">
+                            Transferencia
+                        </option>
+
+                        <option value="TARJETA">
+                            Tarjeta
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- ==============================
+                     NÚMERO DE OPERACIÓN
+                     ============================== -->
+
+                <div class="form-grupo">
+
+                    <label for="numeroOperacion">
+                        N.º de operación
+                    </label>
+
+                    <input
+                            type="text"
+                            id="numeroOperacion"
+                            maxlength="3"
+                            inputmode="numeric"
+                            pattern="[0-9]*"
+                            placeholder="Ej. 123">
+
+                    <small>
+                        Máximo 3 dígitos.
+                    </small>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================
+             INFORMACIÓN
+             ================================== -->
+
+        <div class="info-horario">
+
+            <div class="info-horario-icono">
+                📅
+            </div>
+
+            <div>
+
+                <strong>
+                    Reserva de cita
+                </strong>
+
+                <p>
+                    Selecciona un paciente,
+                    una especialidad y un horario
+                    disponible.
+                </p>
+
+                <p>
+                    Para confirmar la reserva debe
+                    registrarse el pago inicial mínimo
+                    establecido por la política de la clínica.
+                </p>
+
+                <p>
+                    Si otro usuario reserva el mismo
+                    horario primero, el sistema impedirá
+                    la doble reserva.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================
+             ACCIONES
+             ================================== -->
+
+        <div class="form-acciones">
+
+            <button
+                    id="btnReservar"
+                    type="button"
+                    onclick="reservar()">
+
+                Confirmar reserva y pago
+
+            </button>
+
+        </div>
+
+
+        <!-- ==================================
+             MENSAJE
+             ================================== -->
+
+        <p
+                id="mensaje"
+                class="mensaje-formulario">
+        </p>
+
+
+    </section>
+
+
+    <!-- ======================================
+         LISTADO DE CITAS
+         ====================================== -->
+
+    <section class="tabla-seccion">
+
+        <div class="tabla-encabezado">
+
+            <div>
+
+                <h3>
+                    Citas registradas
+                </h3>
+
+                <p>
+                    Consulta las citas creadas
+                    y su estado actual.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="tabla-responsive">
+
+            <table>
+
+                <thead>
+
+                <tr>
+
+                    <th>
+                        ID
+                    </th>
+
+                    <th>
+                        Paciente
+                    </th>
+
+                    <th>
+                        Médico
+                    </th>
+
+                    <th>
+                        Especialidad
+                    </th>
+
+                    <th>
+                        Fecha
+                    </th>
+
+                    <th>
+                        Hora
+                    </th>
+
+                    <th>
+                        Estado
+                    </th>
+
+                    <th>
+                        Acciones
+                    </th>
+
+                </tr>
+
+                </thead>
+
+
+                <tbody id="tablaCitas">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<!-- ==========================================
+     SCRIPTS
+     ========================================== -->
+
+<script src="js/sesion.js"></script>
+
+
+<script>
+
+    protegerPersonalClinica();
+
+</script>
+
+
+<script src="js/navbar.js"></script>
+
+<script src="js/realtime.js?v=1"></script>
+
+
+<!--
+    Se agrega ?v=4 para evitar que el navegador
+    utilice una versión antigua de citas.js
+    guardada en caché.
+-->
+
+<script src="js/citas.js?v=6"></script>
+
+
+</body>
+
+</html>

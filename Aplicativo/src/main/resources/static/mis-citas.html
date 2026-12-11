@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Mis citas | Makanitos
+    </title>
+
+    <link
+            rel="stylesheet"
+            href="css/estilos.css">
+
+</head>
+
+<body>
+
+
+<!-- ==========================================
+     NAVBAR GLOBAL MAKANITOS
+     ========================================== -->
+
+<div id="appNavbar">
+</div>
+
+
+<!-- ==========================================
+     CONTENIDO PRINCIPAL
+     ========================================== -->
+
+<main class="contenido">
+
+
+    <!-- ======================================
+         ENCABEZADO
+         ====================================== -->
+
+    <div class="pagina-encabezado">
+
+        <div>
+
+            <h2>
+                Mis citas
+            </h2>
+
+            <p>
+                Consulta tus citas médicas
+                y revisa su estado actual.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================
+         LISTADO DE CITAS
+         ====================================== -->
+
+    <section class="tabla-seccion">
+
+        <div class="tabla-encabezado">
+
+            <div>
+
+                <h3>
+                    Mis citas registradas
+                </h3>
+
+                <p>
+                    Aquí encontrarás las citas
+                    asociadas a tu cuenta.
+                </p>
+
+            </div>
+
+
+            <a
+                    href="reservar-cita.html"
+                    class="cuenta-boton">
+
+                Reservar nueva cita
+
+            </a>
+
+        </div>
+
+
+        <div class="tabla-responsive">
+
+            <table>
+
+                <thead>
+
+                <tr>
+
+                    <th>
+                        ID
+                    </th>
+
+                    <th>
+                        Médico
+                    </th>
+
+                    <th>
+                        Especialidad
+                    </th>
+
+                    <th>
+                        Fecha
+                    </th>
+
+                    <th>
+                        Hora
+                    </th>
+
+                    <th>
+                        Estado
+                    </th>
+
+                </tr>
+
+                </thead>
+
+
+                <tbody id="tablaCitas">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<!-- ==========================================
+     SCRIPTS
+     ========================================== -->
+
+<script src="js/sesion.js"></script>
+
+
+<script>
+
+    protegerPaciente();
+
+</script>
+
+
+<script src="js/navbar.js"></script>
+
+<script src="js/realtime.js?v=1"></script>
+
+<script src="js/mis-citas.js"></script>
+
+
+</body>
+
+</html>

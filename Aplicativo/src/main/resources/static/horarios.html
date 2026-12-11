@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Horarios | Makanitos
+    </title>
+
+    <link
+            rel="stylesheet"
+            href="css/estilos.css">
+
+</head>
+
+<body>
+
+
+<!-- ==========================================
+     NAVBAR GLOBAL MAKANITOS
+     ========================================== -->
+
+<div id="appNavbar">
+</div>
+
+
+<!-- ==========================================
+     CONTENIDO PRINCIPAL
+     ========================================== -->
+
+<main class="contenido">
+
+
+    <!-- ======================================
+         ENCABEZADO
+         ====================================== -->
+
+    <div class="pagina-encabezado">
+
+        <div>
+
+            <h2>
+                Horarios
+            </h2>
+
+            <p>
+                Registra y administra los horarios
+                disponibles para la atención médica.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================
+         FORMULARIO
+         ====================================== -->
+
+    <section class="formulario-seccion">
+
+        <h3>
+            Registrar / Editar horario
+        </h3>
+
+
+        <input
+                type="hidden"
+                id="idHorario">
+
+
+        <div class="form-grid">
+
+
+            <!-- MÉDICO -->
+
+            <div class="form-grupo">
+
+                <label for="medico">
+                    Médico
+                </label>
+
+                <select id="medico">
+
+                    <option value="">
+                        Seleccione un médico
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- FECHA -->
+
+            <div class="form-grupo">
+
+                <label for="fecha">
+                    Fecha
+                </label>
+
+                <input
+                        type="date"
+                        id="fecha">
+
+            </div>
+
+
+            <!-- HORA -->
+
+            <div class="form-grupo">
+
+                <label for="hora">
+                    Hora de inicio
+                </label>
+
+                <input
+                        type="time"
+                        id="hora">
+
+            </div>
+
+
+            <!-- ESTADO -->
+
+            <div class="form-grupo">
+
+                <label for="estado">
+                    Estado
+                </label>
+
+                <select id="estado">
+
+                    <option value="DISPONIBLE">
+                        Disponible
+                    </option>
+
+                    <option value="RESERVADO">
+                        Reservado
+                    </option>
+
+                </select>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- ==================================
+             INFORMACIÓN DEL HORARIO
+             ================================== -->
+
+        <div class="info-horario">
+
+            <div class="info-horario-icono">
+                🕒
+            </div>
+
+            <div>
+
+                <strong>
+                    Horario de atención
+                </strong>
+
+                <p id="infoPoliticaHorario">
+
+                    Los horarios deben respetar
+                    la política vigente de la clínica.
+
+                    La hora final se calcula
+                    automáticamente según la
+                    duración de la especialidad.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================
+             ACCIONES
+             ================================== -->
+
+        <div class="form-acciones">
+
+            <button
+                    type="button"
+                    onclick="guardar()">
+
+                Guardar
+
+            </button>
+
+
+            <button
+                    type="button"
+                    class="btn-secundario"
+                    onclick="limpiar()">
+
+                Nuevo
+
+            </button>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- ======================================
+         LISTADO
+         ====================================== -->
+
+    <section class="tabla-seccion">
+
+        <div class="tabla-encabezado">
+
+            <div>
+
+                <h3>
+                    Horarios registrados
+                </h3>
+
+                <p>
+                    Consulta los horarios creados
+                    para los médicos.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="tabla-responsive">
+
+            <table>
+
+                <thead>
+
+                <tr>
+
+                    <th>
+                        ID
+                    </th>
+
+                    <th>
+                        Médico
+                    </th>
+
+                    <th>
+                        Especialidad
+                    </th>
+
+                    <th>
+                        Fecha
+                    </th>
+
+                    <th>
+                        Hora inicio
+                    </th>
+
+                    <th>
+                        Hora fin
+                    </th>
+
+                    <th>
+                        Día
+                    </th>
+
+                    <th>
+                        Estado
+                    </th>
+
+                    <th>
+                        Acciones
+                    </th>
+
+                </tr>
+
+                </thead>
+
+
+                <tbody id="tablaHorarios">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<!-- ==========================================
+     SCRIPTS
+     ========================================== -->
+
+<script src="js/sesion.js"></script>
+
+
+<script>
+
+    protegerPersonalClinica();
+
+</script>
+
+
+<script src="js/navbar.js"></script>
+
+<script src="js/realtime.js?v=1"></script>
+
+<script src="js/horarios.js"></script>
+
+
+</body>
+
+</html>

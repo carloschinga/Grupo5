@@ -1,0 +1,40 @@
+KIT DOCKER PARA SISTEMA DE CITAS MEDICAS
+
+Copie Dockerfile, compose.yaml, .dockerignore, .env.example y preparar_sql.ps1
+al directorio donde ya existen build.gradle y src/ de su proyecto original.
+No reemplace archivos Java ni application.properties.
+
+1. Instale Docker Desktop (Windows) y habilite WSL 2 si es necesario.
+2. Copie su archivo Dump20261103.sql a la raiz del proyecto local.
+3. Ejecute en PowerShell desde la raiz:
+   powershell -ExecutionPolicy Bypass -File .\preparar_sql.ps1 -Origen .\Dump20261103.sql
+4. Duplique .env.example como .env y cambie las contrasenas de ejemplo.
+5. Abra Docker Desktop. En PowerShell ejecute:
+   docker compose config
+   docker compose up -d --build
+   docker compose ps
+   docker compose logs -f app
+6. Abra http://localhost:8080
+
+PRUEBA DE PERSISTENCIA:
+   Haga una cita de prueba. Luego:
+   docker compose restart app
+   Compruebe que la cita sigue en MySQL.
+
+PRUEBA DE FALLO DEL PROCESO JAVA (la politica de reinicio aplica a procesos que fallan):
+   docker compose exec app sh -c 'kill -9 1'
+   docker compose ps
+   docker compose logs --tail=60 app
+   La app puede tardar en reiniciar.
+   Nota: docker compose stop no demuestra restart automatico: es una parada manual.
+
+FINALIZAR SIN BORRAR DATOS:
+   docker compose down
+
+CUIDADO: docker compose down -v ELIMINA el volumen y los datos de la prueba.
+IMPORTANTE: el SQL exportado contiene datos y contrasenas: use solo entorno local privado,
+preferiblemente elimine/anomimice dichos registros antes de mostrar el respaldo.
+
+Para una DEMOSTRACION DE KUBERNETES, preparar una fase separada despues de validar Docker.
+No se deben confundir replicas Docker Compose con alta disponibilidad multi-nodo.
+Este kit no ha sido probado ejecutandose aqui porque no hay daemon Docker.

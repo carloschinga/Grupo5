@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Especialidades | Makanitos
+    </title>
+
+    <link
+            rel="stylesheet"
+            href="css/estilos.css">
+
+</head>
+
+<body>
+
+
+<!-- ==========================================
+     NAVBAR GLOBAL MAKANITOS
+     ========================================== -->
+
+<div id="appNavbar">
+</div>
+
+
+<!-- ==========================================
+     CONTENIDO PRINCIPAL
+     ========================================== -->
+
+<main class="contenido">
+
+
+    <!-- ======================================
+         ENCABEZADO
+         ====================================== -->
+
+    <div class="pagina-encabezado">
+
+        <div>
+
+            <h2>
+                Especialidades
+            </h2>
+
+            <p>
+                Registra y administra las
+                especialidades médicas de Makanitos.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================
+         FORMULARIO
+         ====================================== -->
+
+    <section class="formulario-seccion">
+
+        <h3>
+            Registrar / Editar especialidad
+        </h3>
+
+
+        <input
+                type="hidden"
+                id="idEspecialidad">
+
+
+        <div class="form-grid">
+
+
+            <!-- NOMBRE -->
+
+            <div class="form-grupo">
+
+                <label for="nombre">
+                    Nombre
+                </label>
+
+                <input
+                        type="text"
+                        id="nombre"
+                        placeholder="Ej. Cardiología">
+
+            </div>
+
+
+            <!-- DURACIÓN -->
+
+            <div class="form-grupo">
+
+                <label for="tiempoAtencionMinutos">
+                    Duración de la consulta
+                </label>
+
+                <select id="tiempoAtencionMinutos">
+
+                    <option value="">
+                        Seleccione duración
+                    </option>
+
+                    <option value="30">
+                        30 minutos
+                    </option>
+
+                    <option value="60">
+                        1 hora
+                    </option>
+
+                </select>
+
+                <small class="texto-ayuda">
+                    Seleccione una duración de 30 minutos o 1 hora.
+                </small>
+
+            </div>
+
+
+            <!-- COSTO -->
+
+            <div class="form-grupo">
+
+                <label for="costoConsulta">
+                    Costo de consulta
+                </label>
+
+                <input
+                        type="number"
+                        id="costoConsulta"
+                        min="0.01"
+                        max="999999.99"
+                        step="0.01"
+                        inputmode="decimal"
+                        placeholder="Ej. 100.00">
+
+                <small class="texto-ayuda">
+                    Importe en soles.
+                    Máximo permitido: S/ 999999.99.
+                </small>
+
+            </div>
+
+
+            <!-- ESTADO -->
+
+            <div class="form-grupo">
+
+                <label for="estado">
+                    Estado
+                </label>
+
+                <select id="estado">
+
+                    <option value="true">
+                        Activo
+                    </option>
+
+                    <option value="false">
+                        Inactivo
+                    </option>
+
+                </select>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- ==================================
+             ACCIONES
+             ================================== -->
+
+        <div class="form-acciones">
+
+            <button
+                    type="button"
+                    onclick="guardar()">
+
+                Guardar
+
+            </button>
+
+
+            <button
+                    type="button"
+                    class="btn-secundario"
+                    onclick="limpiar()">
+
+                Nuevo
+
+            </button>
+
+        </div>
+
+
+        <!-- ==================================
+             MENSAJE
+             ================================== -->
+
+        <p
+                id="mensaje"
+                class="mensaje-formulario">
+        </p>
+
+
+    </section>
+
+
+    <!-- ======================================
+         LISTADO
+         ====================================== -->
+
+    <section class="tabla-seccion">
+
+        <div class="tabla-encabezado">
+
+            <div>
+
+                <h3>
+                    Especialidades registradas
+                </h3>
+
+                <p>
+                    Lista de especialidades
+                    disponibles en el sistema.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="tabla-responsive">
+
+            <table>
+
+                <thead>
+
+                <tr>
+
+                    <th>
+                        ID
+                    </th>
+
+                    <th>
+                        Nombre
+                    </th>
+
+                    <th>
+                        Duración
+                    </th>
+
+                    <th>
+                        Costo
+                    </th>
+
+                    <th>
+                        Estado
+                    </th>
+
+                    <th>
+                        Acciones
+                    </th>
+
+                </tr>
+
+                </thead>
+
+
+                <tbody id="tablaEspecialidades">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<!-- ==========================================
+     SCRIPTS
+     ========================================== -->
+
+<script src="js/sesion.js"></script>
+
+
+<script>
+
+    protegerPersonalClinica();
+
+</script>
+
+
+<script src="js/navbar.js"></script>
+
+<script src="js/realtime.js?v=1"></script>
+
+<script src="js/especialidades.js"></script>
+
+
+</body>
+
+</html>
